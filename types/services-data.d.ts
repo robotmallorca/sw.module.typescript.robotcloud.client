@@ -14,6 +14,9 @@ export interface RoomClime1Data {
   temperature: number;
   temperature_set_point: number;
   regim: RegimState;
+  
+  cold_valve_on: false,
+  heat_valve_on: false
 }
 
 export interface RoomConsumes1Data {
