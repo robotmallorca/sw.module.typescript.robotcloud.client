@@ -1,5 +1,5 @@
 import { projectsClient } from "client/projects";
-import { RobotCloudPermissionsHelper } from "../../types/helpers";
+import { RobotCloudPermissionsHelper, ProjectDetailsClient } from "../../types/helpers";
 import { 
     AppAccessLevel, 
     ProjectAccessLevel, 
@@ -13,9 +13,13 @@ import {
  */
 class RobotCloudPermissionsHelperImpl implements RobotCloudPermissionsHelper {
 
-    public async checkProjectAccess(prjId: string, required_project_access: ProjectAccessLevel): Promise<boolean> {
+    public async checkProjectAccess(
+        prjId: string,
+        required_project_access: ProjectAccessLevel,
+        client: ProjectDetailsClient = projectsClient
+    ): Promise<boolean> {
 
-        const { data: project} = await projectsClient.getProjectDetails(prjId)
+        const { data: project} = await client.getProjectDetails(prjId)
         if (project.access_level == required_project_access) {
             return true
         }

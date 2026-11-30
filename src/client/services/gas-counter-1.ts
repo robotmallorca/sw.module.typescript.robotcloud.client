@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     GasCounter1AlertEventValue,
     GasCounter1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class GasCounterConfigClient extends GenericInstanceConfigClient<GasCounterConfigurationParams> {
-    constructor() {
-        super("GasCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GasCounter_1", robotcloudApi);
     }
 }
 
 export class GasCounterDataClient extends GenericInstanceDataClient<GasCounter1DataEventValue> {
-    constructor() {
-        super("GasCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GasCounter_1", robotcloudApi);
     }
 }
 
 export class GasCounterAlertClient extends GenericInstanceAlertClient<GasCounter1AlertEventValue> {
-    constructor() {
-        super("GasCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GasCounter_1", robotcloudApi);
     }
 }
 
 export class GasCounterHistoricClient extends GenericInstanceHistoricClient<GasCounter1DataEventValue> {
-    constructor() {
-        super("GasCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GasCounter_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class GasCounterClient implements ServiceTypeClient<GasCounter1DataEventV
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new GasCounterConfigClient();
-        this._dataClient = new GasCounterDataClient();
-        this._alertClient = new GasCounterAlertClient();
-        this._historicClient = new GasCounterHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new GasCounterConfigClient(robotcloudApi);
+        this._dataClient = new GasCounterDataClient(robotcloudApi);
+        this._alertClient = new GasCounterAlertClient(robotcloudApi);
+        this._historicClient = new GasCounterHistoricClient(robotcloudApi);
     }
 }
 

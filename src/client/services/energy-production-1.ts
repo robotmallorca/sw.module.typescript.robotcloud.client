@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     EnergyProduction1AlertEventValue,
     EnergyProduction1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class EnergyProductionConfigClient extends GenericInstanceConfigClient<EnergyProductionConfigurationParams> {
-    constructor() {
-        super("EnergyProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyProduction_1", robotcloudApi);
     }
 }
 
 export class EnergyProductionDataClient extends GenericInstanceDataClient<EnergyProduction1DataEventValue> {
-    constructor() {
-        super("EnergyProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyProduction_1", robotcloudApi);
     }
 }
 
 export class EnergyProductionAlertClient extends GenericInstanceAlertClient<EnergyProduction1AlertEventValue> {
-    constructor() {
-        super("EnergyProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyProduction_1", robotcloudApi);
     }
 }
 
 export class EnergyProductionHistoricClient extends GenericInstanceHistoricClient<EnergyProduction1DataEventValue> {
-    constructor() {
-        super("EnergyProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyProduction_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class EnergyProductionClient implements ServiceTypeClient<EnergyProductio
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new EnergyProductionConfigClient();
-        this._dataClient = new EnergyProductionDataClient();
-        this._alertClient = new EnergyProductionAlertClient();
-        this._historicClient = new EnergyProductionHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new EnergyProductionConfigClient(robotcloudApi);
+        this._dataClient = new EnergyProductionDataClient(robotcloudApi);
+        this._alertClient = new EnergyProductionAlertClient(robotcloudApi);
+        this._historicClient = new EnergyProductionHistoricClient(robotcloudApi);
     }
 }
 

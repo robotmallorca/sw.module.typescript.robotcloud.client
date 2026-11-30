@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     OutdoorClime1AlertEventValue,
     OutdoorClime1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class OutdoorClimeConfigClient extends GenericInstanceConfigClient<OutdoorClimeConfigurationParams> {
-    constructor() {
-        super("OutdoorClime_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("OutdoorClime_1", robotcloudApi);
     }
 }
 
 export class OutdoorClimeDataClient extends GenericInstanceDataClient<OutdoorClime1DataEventValue> {
-    constructor() {
-        super("OutdoorClime_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("OutdoorClime_1", robotcloudApi);
     }
 }
 
 export class OutdoorClimeAlertClient extends GenericInstanceAlertClient<OutdoorClime1AlertEventValue> {
-    constructor() {
-        super("OutdoorClime_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("OutdoorClime_1", robotcloudApi);
     }
 }
 
 export class OutdoorClimeHistoricClient extends GenericInstanceHistoricClient<OutdoorClime1DataEventValue> {
-    constructor() {
-        super("OutdoorClime_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("OutdoorClime_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class OutdoorClimeClient implements ServiceTypeClient<OutdoorClime1DataEv
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new OutdoorClimeConfigClient();
-        this._dataClient = new OutdoorClimeDataClient();
-        this._alertClient = new OutdoorClimeAlertClient();
-        this._historicClient = new OutdoorClimeHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new OutdoorClimeConfigClient(robotcloudApi);
+        this._dataClient = new OutdoorClimeDataClient(robotcloudApi);
+        this._alertClient = new OutdoorClimeAlertClient(robotcloudApi);
+        this._historicClient = new OutdoorClimeHistoricClient(robotcloudApi);
     }
 }
 

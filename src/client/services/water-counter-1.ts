@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import { WaterCounterConfigurationParams } from "../../../types/services-configuration";
 import { GenericInstanceAlertClient, GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstanceHistoricClient } from "./generics";
 import { WaterCounter1Data ,WaterCounter1AlertEventValue, ServiceTypeClient } from "../../../types/services";
@@ -5,26 +6,26 @@ import { WaterCounter1Data ,WaterCounter1AlertEventValue, ServiceTypeClient } fr
 
 
 export class WaterCounterConfigClient extends GenericInstanceConfigClient<WaterCounterConfigurationParams> {
-    constructor() {
-        super("WaterCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("WaterCounter_1", robotcloudApi);
     }
 }
 
 export class WaterCounterDataClient extends GenericInstanceDataClient<WaterCounter1Data> {
-    constructor() {
-        super("WaterCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("WaterCounter_1", robotcloudApi);
     }
 }
 
 export class WaterCounterAlertClient extends GenericInstanceAlertClient<WaterCounter1AlertEventValue> {
-    constructor() {
-        super("WaterCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("WaterCounter_1", robotcloudApi);
     }
 }
 
 export class WaterCounterHistoricClient extends GenericInstanceHistoricClient<WaterCounter1Data> {
-    constructor() {
-        super("WaterCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("WaterCounter_1", robotcloudApi);
     }
 }
 
@@ -47,11 +48,11 @@ export class WaterCounterClient implements ServiceTypeClient<WaterCounter1Data, 
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new WaterCounterConfigClient();
-        this._dataClient = new WaterCounterDataClient();
-        this._alertClient = new WaterCounterAlertClient();
-        this._historicClient = new WaterCounterHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new WaterCounterConfigClient(robotcloudApi);
+        this._dataClient = new WaterCounterDataClient(robotcloudApi);
+        this._alertClient = new WaterCounterAlertClient(robotcloudApi);
+        this._historicClient = new WaterCounterHistoricClient(robotcloudApi);
     }
 }
 

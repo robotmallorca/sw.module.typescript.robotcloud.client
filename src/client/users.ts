@@ -1,4 +1,5 @@
 import type { AxiosInstance, AxiosResponse } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 
 import {
   RobotCloudUserOrganization,
@@ -18,7 +19,7 @@ export class UsersClient {
   private robotcloudApi: AxiosInstance;
   private logger = useLogger('UsersClient')
 
-  constructor(robotcloudApi: AxiosInstance) {
+  constructor(robotcloudApi: AxiosInstance = defaultRobotcloudApi) {
     this.robotcloudApi = robotcloudApi;
   }
 

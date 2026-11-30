@@ -1,7 +1,8 @@
 import type { AxiosResponse } from "axios";
 
 import { useLogger } from "utils/logger";
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   CreateServiceInstance,
   RobotCloudServiceInstance,
@@ -26,13 +27,15 @@ import {
 
 const logger = useLogger("service-instances-client");
 
-class ServiceInstancesClient {
+export class ServiceInstancesClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
 
   getAll = (
     prjId: string,
     params?: ServiceInstancesRequestParams
   ): Promise<AxiosResponse<RobotCloudServiceInstance[]>> => {
-    return robotcloudApi.get<RobotCloudServiceInstance[]>(
+    return this.robotcloudApi.get<RobotCloudServiceInstance[]>(
       `projects/${prjId}/instances`,
       {
         params,
@@ -45,7 +48,7 @@ class ServiceInstancesClient {
     service_type: string,
     params?: ServiceInstancesRequestParams
   ): Promise<AxiosResponse<RobotCloudServiceInstance[]>> => {
-    return robotcloudApi.get<RobotCloudServiceInstance[]>(
+    return this.robotcloudApi.get<RobotCloudServiceInstance[]>(
       `projects/${prjId}/services/${service_type}/instances`,
       {
         params,
@@ -57,7 +60,7 @@ class ServiceInstancesClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudServiceTypeDetails[]>> => {
-    return robotcloudApi.get<RobotCloudServiceTypeDetails[]>(
+    return this.robotcloudApi.get<RobotCloudServiceTypeDetails[]>(
       `projects/${prjId}/services`,
       {
         params,
@@ -72,7 +75,7 @@ class ServiceInstancesClient {
     service_type: string,
     params?: LocationServiceInstancesRequestParams
   ): Promise<AxiosResponse<RobotCloudServiceInstance[]>> => {
-    return robotcloudApi.get<RobotCloudServiceInstance[]>(
+    return this.robotcloudApi.get<RobotCloudServiceInstance[]>(
       `projects/${prjId}/locations/${locId}/services/${service_type}/instances`,
       {
         params,
@@ -86,7 +89,7 @@ class ServiceInstancesClient {
     service_type: string,
     params?: LocationServiceInstancesRequestParams
   ): Promise<AxiosResponse<CreateServiceInstance>> => {
-    return robotcloudApi.post<CreateServiceInstance>(
+    return this.robotcloudApi.post<CreateServiceInstance>(
       `projects/${prjId}/locations/${locId}/services/${service_type}/instances`,
       {
         params,
@@ -100,7 +103,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ) => {
-    return robotcloudApi.get<ServiceInstanceDetails>(
+    return this.robotcloudApi.get<ServiceInstanceDetails>(
       `projects/${prjId}/services/${service_type}/instances/${instance_id}`
     );
   };
@@ -110,7 +113,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ) => {
-    return robotcloudApi.put<ModifyServiceInstanceDetails>(
+    return this.robotcloudApi.put<ModifyServiceInstanceDetails>(
       `projects/${prjId}/services/${service_type}/instances/${instance_id}`
     );
   };
@@ -120,7 +123,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ) => {
-    return robotcloudApi.delete<RobotCloudDelete>(
+    return this.robotcloudApi.delete<RobotCloudDelete>(
       `projects/${prjId}/services/${service_type}/instances/${instance_id}`
     );
   };
@@ -131,7 +134,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ) => {
-    return robotcloudApi.get<Record<string, ServiceInstanceDevicesInfo>>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/deviceconf`);
+    return this.robotcloudApi.get<Record<string, ServiceInstanceDevicesInfo>>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/deviceconf`);
   };
 
   putServiceInstanceDevicesInfo = (
@@ -139,14 +142,14 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ) => {
-    return robotcloudApi.put<Record<string, ServiceInstanceDevicesInfo>>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/deviceconf`);
+    return this.robotcloudApi.put<Record<string, ServiceInstanceDevicesInfo>>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/deviceconf`);
   };
 
   getServiceAllInstancesData(
     prjId: string,
     service_type: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/data`);
+    return this.robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/data`);
   };
 
   getServiceInstancesData(
@@ -154,7 +157,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/data`);
+    return this.robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/data`);
   };
   
 
@@ -162,7 +165,7 @@ class ServiceInstancesClient {
     prjId: string,
     service_type: string
   ): Promise<AxiosResponse<ServiceInstanceRead<any>[]>> {
-    return robotcloudApi.get<ServiceInstanceRead<any>[]>(
+    return this.robotcloudApi.get<ServiceInstanceRead<any>[]>(
       `projects/${prjId}/services/${service_type}/alert`);
   };
 
@@ -171,7 +174,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/alert`);
+    return this.robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/alert`);
   };
 
   getServiceInstancesConfiguration(
@@ -179,7 +182,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/configuration`);
+    return this.robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/configuration`);
   };
 
   putServiceInstancesConfiguration(
@@ -187,7 +190,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.put<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/configuration`);
+    return this.robotcloudApi.put<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/configuration`);
   };
 
   getServiceInstancesHistoricData(
@@ -195,7 +198,7 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/historic/data`);
+    return this.robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/historic/data`);
   };
 
   getServiceInstancesHistoricDataAggregate(
@@ -203,21 +206,21 @@ class ServiceInstancesClient {
     service_type: string,
     instance_id: string
   ): Promise<AxiosResponse<ServiceDataMeasurement<any>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/historic/data/aggregate`);
+    return this.robotcloudApi.get<ServiceDataMeasurement<any>[]>(`projects/${prjId}/services/${service_type}/instances/${instance_id}/historic/data/aggregate`);
   };
 
   getServiceLocation (
     prjId: string,
     locationId: string
   ): Promise<AxiosResponse<RobotCloudServiceTypeDetails[]>> {
-    return robotcloudApi.get<RobotCloudServiceTypeDetails[]>(
+    return this.robotcloudApi.get<RobotCloudServiceTypeDetails[]>(
       `projects/${prjId}/locations/${locationId}/services`);
   };
 
   getSizeProjectInstances (
     prjId: string
   ): Promise<AxiosResponse<ProjectSizeInstances>> {
-    return robotcloudApi.get<ProjectSizeInstances>(
+    return this.robotcloudApi.get<ProjectSizeInstances>(
       `size/projects/${prjId}/instances`);
   };
 
@@ -225,7 +228,7 @@ class ServiceInstancesClient {
     prjId: string,
     service_type: string
   ): Promise<AxiosResponse<ProjectSizeInstances>> {
-    return robotcloudApi.get<ProjectSizeInstances>(
+    return this.robotcloudApi.get<ProjectSizeInstances>(
       `size/projects/${prjId}/services/${service_type}/instances`);
   };
 

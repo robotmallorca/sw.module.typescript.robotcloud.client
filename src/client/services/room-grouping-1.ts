@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
   RoomGrouping1DataEventValue
 } from "../../../types/services-data";
@@ -6,26 +7,26 @@ import { RoomGroupingConfigurationParams } from "../../../types/services-configu
 import { ServiceTypeClient } from "../../../types/services";
 
 export class RoomGroupingConfigClient extends GenericInstanceConfigClient<RoomGroupingConfigurationParams> {
-  constructor() {
-    super("RoomGrouping_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGrouping_1", robotcloudApi);
   }
 }
 
 export class RoomGroupingDataClient extends GenericInstanceDataClient<RoomGrouping1DataEventValue> {
-  constructor() {
-    super("RoomGrouping_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGrouping_1", robotcloudApi);
   }
 }
 
 export class RoomGroupingAlertClient extends GenericInstanceAlertClient<{}> {
-  constructor() {
-    super("RoomGrouping_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGrouping_1", robotcloudApi);
   }
 }
 
 export class RoomGroupingHistoricClient extends GenericInstanceHistoricClient<RoomGrouping1DataEventValue> {
-  constructor() {
-    super("RoomGrouping_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGrouping_1", robotcloudApi);
   }
 }
 
@@ -48,11 +49,11 @@ export class RoomGroupingClient implements ServiceTypeClient<RoomGrouping1DataEv
     return this._historicClient;
   }
 
-  constructor() {
-    this._configurationClient = new RoomGroupingConfigClient();
-    this._dataClient = new RoomGroupingDataClient();
-    this._alertClient = new RoomGroupingAlertClient();
-    this._historicClient = new RoomGroupingHistoricClient();
+  constructor(robotcloudApi?: AxiosInstance) {
+    this._configurationClient = new RoomGroupingConfigClient(robotcloudApi);
+    this._dataClient = new RoomGroupingDataClient(robotcloudApi);
+    this._alertClient = new RoomGroupingAlertClient(robotcloudApi);
+    this._historicClient = new RoomGroupingHistoricClient(robotcloudApi);
   }
 }
 

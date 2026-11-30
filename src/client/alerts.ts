@@ -1,4 +1,5 @@
 import { AxiosInstance, AxiosResponse } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   RobotCloudServiceTypeDetails,
 } from "../../types/RobotCloudClient";
@@ -47,7 +48,7 @@ export class AlertsClientImpl implements AlertsClient {
   private robotcloudApi: AxiosInstance;
   private logger = useLogger('AlertsClientImpl')
 
-  constructor(robotcloudApi: AxiosInstance) {
+  constructor(robotcloudApi: AxiosInstance = defaultRobotcloudApi) {
     this.robotcloudApi = robotcloudApi;
   }
 

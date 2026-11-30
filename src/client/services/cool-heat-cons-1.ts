@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
   CoolHeatCons1AlertEventValue,
   CoolHeatCons1DataEventValue,
@@ -9,26 +10,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class CoolHeatConsConfigClient extends GenericInstanceConfigClient<CoolHeatConsConfigurationParams> {
-  constructor() {
-    super("CoolHeatCons_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("CoolHeatCons_1", robotcloudApi);
   }
 }
 
 export class CoolHeatConsDataClient extends GenericInstanceDataClient<CoolHeatCons1DataEventValue> {
-  constructor() {
-    super("CoolHeatCons_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("CoolHeatCons_1", robotcloudApi);
   }
 }
 
 export class CoolHeatConsAlertClient extends GenericInstanceAlertClient<CoolHeatCons1AlertEventValue> {
-  constructor() {
-    super("CoolHeatCons_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("CoolHeatCons_1", robotcloudApi);
   }
 }
 
 export class CoolHeatConsHistoricClient extends GenericInstanceHistoricClient<CoolHeatCons1DataEventValue> {
-  constructor() {
-    super("CoolHeatCons_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("CoolHeatCons_1", robotcloudApi);
   }
 }
 
@@ -51,11 +52,11 @@ export class CoolHeatConsClient  {
     return this._historicClient;
   }
 
-  constructor() {
-    this._configurationClient = new CoolHeatConsConfigClient();
-    this._dataClient = new CoolHeatConsDataClient();
-    this._alertClient = new CoolHeatConsAlertClient();
-    this._historicClient = new CoolHeatConsHistoricClient();
+  constructor(robotcloudApi?: AxiosInstance) {
+    this._configurationClient = new CoolHeatConsConfigClient(robotcloudApi);
+    this._dataClient = new CoolHeatConsDataClient(robotcloudApi);
+    this._alertClient = new CoolHeatConsAlertClient(robotcloudApi);
+    this._historicClient = new CoolHeatConsHistoricClient(robotcloudApi);
   }
 }
 

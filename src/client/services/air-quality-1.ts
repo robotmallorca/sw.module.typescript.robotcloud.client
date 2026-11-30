@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
   AirQuality1AlertEventValue,
   AirQuality1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class AirQualityConfigClient extends GenericInstanceConfigClient<AirQualityConfigurationParams> {
-  constructor() {
-    super("AirQuality_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("AirQuality_1", robotcloudApi);
   }
 }
 
 export class AirQualityDataClient extends GenericInstanceDataClient<AirQuality1DataEventValue> {
-  constructor() {
-    super("AirQuality_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("AirQuality_1", robotcloudApi);
   }
 }
 
 export class AirQualityAlertClient extends GenericInstanceAlertClient<AirQuality1AlertEventValue> {
-  constructor() {
-    super("AirQuality_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("AirQuality_1", robotcloudApi);
   }
 }
 
 export class AirQualityHistoricClient extends GenericInstanceHistoricClient<AirQuality1DataEventValue> {
-  constructor() {
-    super("AirQuality_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("AirQuality_1", robotcloudApi);
   }
 }
 
@@ -50,11 +51,11 @@ export class AirQualityClient implements ServiceTypeClient<AirQuality1DataEventV
     return this._historicClient;
   }
 
-  constructor() {
-    this._configurationClient = new AirQualityConfigClient();
-    this._dataClient = new AirQualityDataClient();
-    this._alertClient = new AirQualityAlertClient();
-    this._historicClient = new AirQualityHistoricClient();
+  constructor(robotcloudApi?: AxiosInstance) {
+    this._configurationClient = new AirQualityConfigClient(robotcloudApi);
+    this._dataClient = new AirQualityDataClient(robotcloudApi);
+    this._alertClient = new AirQualityAlertClient(robotcloudApi);
+    this._historicClient = new AirQualityHistoricClient(robotcloudApi);
   }
 }
 

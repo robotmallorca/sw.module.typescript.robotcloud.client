@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     CoolHeatProd1AlertEventValue,
     CoolHeatProd1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class CoolHeatProdConfigClient extends GenericInstanceConfigClient<CoolHeatProdConfigurationParams> {
-    constructor() {
-        super("CoolHeatProd_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatProd_1", robotcloudApi);
     }
 }
 
 export class CoolHeatProdDataClient extends GenericInstanceDataClient<CoolHeatProd1DataEventValue> {
-    constructor() {
-        super("CoolHeatProd_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatProd_1", robotcloudApi);
     }
 }
 
 export class CoolHeatProdAlertClient extends GenericInstanceAlertClient<CoolHeatProd1AlertEventValue> {
-    constructor() {
-        super("CoolHeatProd_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatProd_1", robotcloudApi);
     }
 }
 
 export class CoolHeatProdHistoricClient extends GenericInstanceHistoricClient<CoolHeatProd1DataEventValue> {
-    constructor() {
-        super("CoolHeatProd_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatProd_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class CoolHeatProdClient implements ServiceTypeClient<CoolHeatProd1DataEv
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new CoolHeatProdConfigClient();
-        this._dataClient = new CoolHeatProdDataClient();
-        this._alertClient = new CoolHeatProdAlertClient();
-        this._historicClient = new CoolHeatProdHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new CoolHeatProdConfigClient(robotcloudApi);
+        this._dataClient = new CoolHeatProdDataClient(robotcloudApi);
+        this._alertClient = new CoolHeatProdAlertClient(robotcloudApi);
+        this._historicClient = new CoolHeatProdHistoricClient(robotcloudApi);
     }
 }
 

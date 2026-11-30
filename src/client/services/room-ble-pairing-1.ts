@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     RoomBlePairing1AlertEventValue,
     RoomBlePairing1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class RoomBlePairingConfigClient extends GenericInstanceConfigClient<RoomBlePairingConfigurationParams> {
-    constructor() {
-        super("RoomBlePairing_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("RoomBlePairing_1", robotcloudApi);
     }
 }
 
 export class RoomBlePairingDataClient extends GenericInstanceDataClient<RoomBlePairing1DataEventValue> {
-    constructor() {
-        super("RoomBlePairing_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("RoomBlePairing_1", robotcloudApi);
     }
 }
 
 export class RoomBlePairingAlertClient extends GenericInstanceAlertClient<RoomBlePairing1AlertEventValue> {
-    constructor() {
-        super("RoomBlePairing_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("RoomBlePairing_1", robotcloudApi);
     }
 }
 
 export class RoomBlePairingHistoricClient extends GenericInstanceHistoricClient<RoomBlePairing1DataEventValue> {
-    constructor() {
-        super("RoomBlePairing_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("RoomBlePairing_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class RoomBlePairingClient implements ServiceTypeClient<RoomBlePairing1Da
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new RoomBlePairingConfigClient();
-        this._dataClient = new RoomBlePairingDataClient();
-        this._alertClient = new RoomBlePairingAlertClient();
-        this._historicClient = new RoomBlePairingHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new RoomBlePairingConfigClient(robotcloudApi);
+        this._dataClient = new RoomBlePairingDataClient(robotcloudApi);
+        this._alertClient = new RoomBlePairingAlertClient(robotcloudApi);
+        this._historicClient = new RoomBlePairingHistoricClient(robotcloudApi);
     }
 }
 

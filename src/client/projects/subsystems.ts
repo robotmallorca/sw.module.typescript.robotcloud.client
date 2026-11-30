@@ -1,7 +1,8 @@
 import type { AxiosResponse } from "axios";
 
 import { useLogger } from "utils/logger";
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   putProjectSubsystem
 } from "../../../types/ProjectSubsystem";
@@ -12,12 +13,14 @@ import { RobotCloudDescribedItem, RobotCloudDelete } from "../../../types/RobotC
 
 const logger = useLogger("service-instances-client");
 
-class SubsystemsClient {
+export class SubsystemsClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
   getProjectSubsystems = (
     prjId: string,
   ): Promise<AxiosResponse<RobotCloudDescribedItem[]>> => {
     logger.info(`Get project ${prjId} subsystems`);
-    return robotcloudApi.get<RobotCloudDescribedItem[]>(
+    return this.robotcloudApi.get<RobotCloudDescribedItem[]>(
       `projects/${prjId}/subsystems`
     );
   };
@@ -27,7 +30,7 @@ class SubsystemsClient {
     subsysId: string
   ): Promise<AxiosResponse<RobotCloudDescribedItem>> => {
     logger.info(`Get subsystem ${subsysId} from project ${prjId}`);
-    return robotcloudApi.get<RobotCloudDescribedItem>(
+    return this.robotcloudApi.get<RobotCloudDescribedItem>(
       `projects/${prjId}/subsystems/${subsysId}`
     );
   };
@@ -36,7 +39,7 @@ class SubsystemsClient {
     prjId: string,
   ): Promise<AxiosResponse<RobotCloudDescribedItem>> => {
     logger.info(`Create subsystem in project ${prjId}`);
-    return robotcloudApi.post<RobotCloudDescribedItem>(
+    return this.robotcloudApi.post<RobotCloudDescribedItem>(
       `projects/${prjId}/subsystems`
     );
   };
@@ -46,7 +49,7 @@ class SubsystemsClient {
     subsysId: string,
   ): Promise<AxiosResponse<putProjectSubsystem>> => {
     logger.info(`Update subsystem ${subsysId} in project ${prjId}`);
-    return robotcloudApi.put<putProjectSubsystem>(
+    return this.robotcloudApi.put<putProjectSubsystem>(
       `projects/${prjId}/subsystems/${subsysId}`
     );
   };
@@ -56,7 +59,7 @@ class SubsystemsClient {
     subsysId: string,
   ): Promise<AxiosResponse<RobotCloudDelete>> => {
     logger.info(`Delete subsystem ${subsysId} in project ${prjId}`);
-    return robotcloudApi.delete<RobotCloudDelete>(`projects/${prjId}/subsystems/${subsysId}`);
+    return this.robotcloudApi.delete<RobotCloudDelete>(`projects/${prjId}/subsystems/${subsysId}`);
   };
 
   getProjectSubsystemLocations = (
@@ -64,7 +67,7 @@ class SubsystemsClient {
     subsysId: string,
   ): Promise<AxiosResponse<ProjectLocations>> => {
     logger.info(`Get subsystems locations  ${subsysId} in project ${prjId}`);
-    return robotcloudApi.get<ProjectLocations>(
+    return this.robotcloudApi.get<ProjectLocations>(
       `projects/${prjId}/subsystems/${subsysId}/locations`
     );
   };

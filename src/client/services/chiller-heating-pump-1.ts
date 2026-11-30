@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
   ChillerHeatingPump1AlertEventValue,
   ChillerHeatingPump1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class ChillerHeatingPumpConfigClient extends GenericInstanceConfigClient<ChillerHeatingPumpConfigurationParams> {
-  constructor() {
-    super("ChillerHeatingPump_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("ChillerHeatingPump_1", robotcloudApi);
   }
 }
 
 export class ChillerHeatingPumpDataClient extends GenericInstanceDataClient<ChillerHeatingPump1DataEventValue> {
-  constructor() {
-    super("ChillerHeatingPump_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("ChillerHeatingPump_1", robotcloudApi);
   }
 }
 
 export class ChillerHeatingPumpAlertClient extends GenericInstanceAlertClient<ChillerHeatingPump1AlertEventValue> {
-  constructor() {
-    super("ChillerHeatingPump_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("ChillerHeatingPump_1", robotcloudApi);
   }
 }
 
 export class ChillerHeatingPumpHistoricClient extends GenericInstanceHistoricClient<ChillerHeatingPump1DataEventValue> {
-  constructor() {
-    super("ChillerHeatingPump_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("ChillerHeatingPump_1", robotcloudApi);
   }
 }
 
@@ -50,11 +51,11 @@ export class ChillerHeatingPumpClient implements ServiceTypeClient<ChillerHeatin
     return this._historicClient;
   }
 
-  constructor() {
-    this._configurationClient = new ChillerHeatingPumpConfigClient();
-    this._dataClient = new ChillerHeatingPumpDataClient();
-    this._alertClient = new ChillerHeatingPumpAlertClient();
-    this._historicClient = new ChillerHeatingPumpHistoricClient();
+  constructor(robotcloudApi?: AxiosInstance) {
+    this._configurationClient = new ChillerHeatingPumpConfigClient(robotcloudApi);
+    this._dataClient = new ChillerHeatingPumpDataClient(robotcloudApi);
+    this._alertClient = new ChillerHeatingPumpAlertClient(robotcloudApi);
+    this._historicClient = new ChillerHeatingPumpHistoricClient(robotcloudApi);
   }
 }
 

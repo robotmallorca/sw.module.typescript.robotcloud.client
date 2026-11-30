@@ -1,6 +1,6 @@
-import type { AxiosResponse } from "axios";
+import type { AxiosInstance, AxiosResponse } from "axios";
 
-import robotcloudApi from "robotCloudApi";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   ServiceDataMeasurement,
   ServiceInstanceConfigClient,
@@ -23,12 +23,18 @@ export class GenericInstanceConfigClient<
 > implements ServiceInstanceConfigClient<T> {
   private readonly serviceName: string;
 
-  constructor(serviceName: string) {
+  private readonly robotcloudApi: AxiosInstance;
+
+  constructor(
+    serviceName: string,
+    robotcloudApi: AxiosInstance = defaultRobotcloudApi,
+  ) {
     this.serviceName = serviceName;
+    this.robotcloudApi = robotcloudApi;
   }
 
   get(project_id: string, instance_id: string): Promise<AxiosResponse<T>> {
-    return robotcloudApi.get<T>(
+    return this.robotcloudApi.get<T>(
       `/projects/${project_id}/services/${this.serviceName}/instances/${instance_id}/configuration`,
     );
   }
@@ -38,7 +44,7 @@ export class GenericInstanceConfigClient<
     instance_id: string,
     new_config: T,
   ): Promise<AxiosResponse<T>> {
-    return robotcloudApi.put<T>(
+    return this.robotcloudApi.put<T>(
       `/projects/${project_id}/services/${this.serviceName}/instances/${instance_id}/configuration`,
       new_config,
     );
@@ -48,7 +54,7 @@ export class GenericInstanceConfigClient<
     project_id: string,
     params?: ServiceDataRequestParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>[]>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>[]>(
       `/projects/${project_id}/services/${this.serviceName}/configuration`,
       {
         params,
@@ -65,8 +71,14 @@ export class GenericInstanceDataClient<
 > implements ServiceInstanceDataClient<T> {
   private readonly serviceName: string;
 
-  constructor(serviceName: string) {
+  private readonly robotcloudApi: AxiosInstance;
+
+  constructor(
+    serviceName: string,
+    robotcloudApi: AxiosInstance = defaultRobotcloudApi,
+  ) {
     this.serviceName = serviceName;
+    this.robotcloudApi = robotcloudApi;
   }
 
   get(
@@ -74,7 +86,7 @@ export class GenericInstanceDataClient<
     instanceId: string,
     params?: ServiceInstanceDataRequestParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>>(
       `/projects/${prjId}/services/${this.serviceName}/instances/${instanceId}/data`,
       {
         params,
@@ -89,7 +101,7 @@ export class GenericInstanceDataClient<
     prjId: string,
     params?: ServiceDataRequestParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>[]>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>[]>(
       `/projects/${prjId}/services/${this.serviceName}/data`,
       {
         params,
@@ -106,8 +118,14 @@ export class GenericInstanceAlertClient<
 > implements ServiceInstanceAlertsClient<T> {
   private readonly serviceName: string;
 
-  constructor(serviceName: string) {
+  private readonly robotcloudApi: AxiosInstance;
+
+  constructor(
+    serviceName: string,
+    robotcloudApi: AxiosInstance = defaultRobotcloudApi,
+  ) {
     this.serviceName = serviceName;
+    this.robotcloudApi = robotcloudApi;
   }
 
   get(
@@ -115,7 +133,7 @@ export class GenericInstanceAlertClient<
     instanceId: string,
     params?: ServiceInstanceAlertRequestParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>>(
       `/projects/${prjId}/services/${this.serviceName}/instances/${instanceId}/alert`,
       {
         params,
@@ -130,7 +148,7 @@ export class GenericInstanceAlertClient<
     prjId: string,
     params?: ServiceAlertRequestParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>[]>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>[]>(
       `/projects/${prjId}/services/${this.serviceName}/alert`,
       {
         params,
@@ -147,8 +165,14 @@ export class GenericInstanceHistoricClient<
 > implements ServiceInstanceHistoricClient<T> {
   private readonly serviceName: string;
 
-  constructor(serviceName: string) {
+  private readonly robotcloudApi: AxiosInstance;
+
+  constructor(
+    serviceName: string,
+    robotcloudApi: AxiosInstance = defaultRobotcloudApi,
+  ) {
     this.serviceName = serviceName;
+    this.robotcloudApi = robotcloudApi;
   }
 
   get(
@@ -158,7 +182,7 @@ export class GenericInstanceHistoricClient<
     endTime: Date,
     params: ServiceInstanceHistoricParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>[]>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>[]>(
       `/projects/${prjId}/services/${this.serviceName}/instances/${instanceId}/historic/data`,
       {
         params: {
@@ -182,7 +206,7 @@ export class GenericInstanceHistoricClient<
     periode: string,
     params: ServiceInstanceHistoricAggregateParams,
   ): Promise<AxiosResponse<ServiceDataMeasurement<T>[]>> {
-    return robotcloudApi.get<ServiceDataMeasurement<T>[]>(
+    return this.robotcloudApi.get<ServiceDataMeasurement<T>[]>(
       `/projects/${prjId}/services/${this.serviceName}/instances/${instanceId}/historic/data/aggregate`,
       {
         params: {

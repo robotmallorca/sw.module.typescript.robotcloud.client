@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     GenericTemperature1AlertEventValue,
     GenericTemperature1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class GenericTemperatureConfigClient extends GenericInstanceConfigClient<GenericTemperatureConfigurationParams> {
-    constructor() {
-        super("GenericTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GenericTemperature_1", robotcloudApi);
     }
 }
 
 export class GenericTemperatureDataClient extends GenericInstanceDataClient<GenericTemperature1DataEventValue> {
-    constructor() {
-        super("GenericTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GenericTemperature_1", robotcloudApi);
     }
 }
 
 export class GenericTemperatureAlertClient extends GenericInstanceAlertClient<GenericTemperature1AlertEventValue> {
-    constructor() {
-        super("GenericTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GenericTemperature_1", robotcloudApi);
     }
 }
 
 export class GenericTemperatureHistoricClient extends GenericInstanceHistoricClient<GenericTemperature1DataEventValue> {
-    constructor() {
-        super("GenericTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("GenericTemperature_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class GenericTemperatureClient implements ServiceTypeClient<GenericTemper
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new GenericTemperatureConfigClient();
-        this._dataClient = new GenericTemperatureDataClient();
-        this._alertClient = new GenericTemperatureAlertClient();
-        this._historicClient = new GenericTemperatureHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new GenericTemperatureConfigClient(robotcloudApi);
+        this._dataClient = new GenericTemperatureDataClient(robotcloudApi);
+        this._alertClient = new GenericTemperatureAlertClient(robotcloudApi);
+        this._historicClient = new GenericTemperatureHistoricClient(robotcloudApi);
     }
 }
 

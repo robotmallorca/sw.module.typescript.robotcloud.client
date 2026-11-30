@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import { TemporizedOutputConfigurationParams } from "../../../types/services-configuration";
 import { GenericInstanceAlertClient, GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstanceHistoricClient } from "./generics";
 import { TemporizedOutput1Data ,TemporizedOutput1AlertEventValue, ServiceTypeClient } from "../../../types/services";
@@ -5,26 +6,26 @@ import { TemporizedOutput1Data ,TemporizedOutput1AlertEventValue, ServiceTypeCli
 
 
 export class TemporizedOutputConfigClient extends GenericInstanceConfigClient<TemporizedOutputConfigurationParams> {
-    constructor() {
-        super("TemporizedOutput_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("TemporizedOutput_1", robotcloudApi);
     }
 }
 
 export class TemporizedOutputDataClient extends GenericInstanceDataClient<TemporizedOutput1Data> {
-    constructor() {
-        super("TemporizedOutput_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("TemporizedOutput_1", robotcloudApi);
     }
 }
 
 export class TemporizedOutputAlertClient extends GenericInstanceAlertClient<TemporizedOutput1AlertEventValue> {
-    constructor() {
-        super("TemporizedOutput_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("TemporizedOutput_1", robotcloudApi);
     }
 }
 
 export class TemporizedOutputHistoricClient extends GenericInstanceHistoricClient<TemporizedOutput1Data> {
-    constructor() {
-        super("TemporizedOutput_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("TemporizedOutput_1", robotcloudApi);
     }
 }
 
@@ -47,11 +48,11 @@ export class TemporizedOutputClient implements ServiceTypeClient<TemporizedOutpu
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new TemporizedOutputConfigClient();
-        this._dataClient = new TemporizedOutputDataClient();
-        this._alertClient = new TemporizedOutputAlertClient();
-        this._historicClient = new TemporizedOutputHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new TemporizedOutputConfigClient(robotcloudApi);
+        this._dataClient = new TemporizedOutputDataClient(robotcloudApi);
+        this._alertClient = new TemporizedOutputAlertClient(robotcloudApi);
+        this._historicClient = new TemporizedOutputHistoricClient(robotcloudApi);
     }
 }
 

@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     PowerMeter1AlertEventValue,
     PowerMeter1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class PowerMeterConfigClient extends GenericInstanceConfigClient<PowerMeterConfigurationParams> {
-    constructor() {
-        super("PowerMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("PowerMeter_1", robotcloudApi);
     }
 }
 
 export class PowerMeterDataClient extends GenericInstanceDataClient<PowerMeter1DataEventValue> {
-    constructor() {
-        super("PowerMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("PowerMeter_1", robotcloudApi);
     }
 }
 
 export class PowerMeterAlertClient extends GenericInstanceAlertClient<PowerMeter1AlertEventValue> {
-    constructor() {
-        super("PowerMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("PowerMeter_1", robotcloudApi);
     }
 }
 
 export class PowerMeterHistoricClient extends GenericInstanceHistoricClient<PowerMeter1DataEventValue> {
-    constructor() {
-        super("PowerMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("PowerMeter_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class PowerMeterClient implements ServiceTypeClient<PowerMeter1DataEventV
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new PowerMeterConfigClient();
-        this._dataClient = new PowerMeterDataClient();
-        this._alertClient = new PowerMeterAlertClient();
-        this._historicClient = new PowerMeterHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new PowerMeterConfigClient(robotcloudApi);
+        this._dataClient = new PowerMeterDataClient(robotcloudApi);
+        this._alertClient = new PowerMeterAlertClient(robotcloudApi);
+        this._historicClient = new PowerMeterHistoricClient(robotcloudApi);
     }
 }
 

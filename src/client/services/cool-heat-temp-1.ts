@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     CoolHeatTemperature1AlertEventValue,
     CoolHeatTemperature1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class CoolHeatTemperatureConfigClient extends GenericInstanceConfigClient<CoolHeatTemperatureConfigurationParams> {
-    constructor() {
-        super("CoolHeatTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatTemperature_1", robotcloudApi);
     }
 }
 
 export class CoolHeatTemperatureDataClient extends GenericInstanceDataClient<CoolHeatTemperature1DataEventValue> {
-    constructor() {
-        super("CoolHeatTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatTemperature_1", robotcloudApi);
     }
 }
 
 export class CoolHeatTemperatureAlertClient extends GenericInstanceAlertClient<CoolHeatTemperature1AlertEventValue> {
-    constructor() {
-        super("CoolHeatTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatTemperature_1", robotcloudApi);
     }
 }
 
 export class CoolHeatTemperatureHistoricClient extends GenericInstanceHistoricClient<CoolHeatTemperature1DataEventValue> {
-    constructor() {
-        super("CoolHeatTemperature_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("CoolHeatTemperature_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class CoolHeatTemperatureClient implements ServiceTypeClient<CoolHeatTemp
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new CoolHeatTemperatureConfigClient();
-        this._dataClient = new CoolHeatTemperatureDataClient();
-        this._alertClient = new CoolHeatTemperatureAlertClient();
-        this._historicClient = new CoolHeatTemperatureHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new CoolHeatTemperatureConfigClient(robotcloudApi);
+        this._dataClient = new CoolHeatTemperatureDataClient(robotcloudApi);
+        this._alertClient = new CoolHeatTemperatureAlertClient(robotcloudApi);
+        this._historicClient = new CoolHeatTemperatureHistoricClient(robotcloudApi);
     }
 }
 

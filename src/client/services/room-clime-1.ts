@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import { RoomClime1AlertEventValue } from "../../../types/RobotCloudClient";
 import { RoomClime1Data } from "../../../types/services-data";
 import { RoomClimeConfigurationParams } from "../../../types/services-configuration";
@@ -12,26 +13,26 @@ export type RoomClimeAlertsKeys =
   | "fancoil_on_overtime";
 
 export class RoomClimeConfigClient extends GenericInstanceConfigClient<RoomClimeConfigurationParams> {
-  constructor() {
-    super("RoomClime_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomClime_1", robotcloudApi);
   }
 }
 
 export class RoomClimeDataClient extends GenericInstanceDataClient<RoomClime1Data> {
-  constructor() {
-    super("RoomClime_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomClime_1", robotcloudApi);
   }
 }
 
 export class RoomClimeAlertClient extends GenericInstanceAlertClient<RoomClime1AlertEventValue> {
-  constructor() {
-    super("RoomClime_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomClime_1", robotcloudApi);
   }
 }
 
 export class RoomClimeHistoricClient extends GenericInstanceHistoricClient<RoomClime1Data> {
-  constructor() {
-    super("RoomClime_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomClime_1", robotcloudApi);
   }
 }
 
@@ -54,11 +55,11 @@ export class RoomClimeClient implements ServiceTypeClient<RoomClime1Data, RoomCl
     return this._historicClient;
   }
 
-  constructor() {
-    this._configurationClient = new RoomClimeConfigClient();
-    this._dataClient = new RoomClimeDataClient();
-    this._alertClient = new RoomClimeAlertClient();
-    this._historicClient = new RoomClimeHistoricClient();
+  constructor(robotcloudApi?: AxiosInstance) {
+    this._configurationClient = new RoomClimeConfigClient(robotcloudApi);
+    this._dataClient = new RoomClimeDataClient(robotcloudApi);
+    this._alertClient = new RoomClimeAlertClient(robotcloudApi);
+    this._historicClient = new RoomClimeHistoricClient(robotcloudApi);
   }
 }
 

@@ -7,6 +7,8 @@ export * from "config"
 export * from "client"
 
 export * from "helpers"
+export { createRobotCloudClient } from "createRobotCloudClient"
+export type { RobotCloudClient, CreateRobotCloudClientOptions } from "createRobotCloudClient"
 export {
   robotcloudApi,
   clientConfig

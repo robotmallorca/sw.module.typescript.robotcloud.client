@@ -1,7 +1,8 @@
 import type { AxiosResponse } from "axios";
 
 import { useLogger } from "utils/logger";
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   Classifier,
   ClassifierDetails,
@@ -15,13 +16,15 @@ import { ProjectClassifiersRequestParams } from "../../../types/request-params";
 
 const logger = useLogger("classifiers-client");
 
-class ClassifiersClient {
+export class ClassifiersClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
   getProjectClassifiers = (
     prjId: string,
     params?: ProjectClassifiersRequestParams
   ): Promise<AxiosResponse<Classifier[]>> => {
     logger.info(`Get project ${prjId} classifiers`);
-    return robotcloudApi.get<Classifier[]>(`projects/${prjId}/classifiers`, {
+    return this.robotcloudApi.get<Classifier[]>(`projects/${prjId}/classifiers`, {
       params,
     });
   };
@@ -29,7 +32,7 @@ class ClassifiersClient {
   getClassifier = (
     classifierId: string
   ): Promise<AxiosResponse<ClassifierDetails>> => {
-    return robotcloudApi.get<ClassifierDetails>(
+    return this.robotcloudApi.get<ClassifierDetails>(
       `classifiers/${classifierId}`,
       {}
     );
@@ -38,7 +41,7 @@ class ClassifiersClient {
   putClassifier = (
     classifierId: string
   ): Promise<AxiosResponse<ClassifierModify>> => {
-    return robotcloudApi.put<ClassifierModify>(
+    return this.robotcloudApi.put<ClassifierModify>(
       `classifiers/${classifierId}`,
       {}
     );
@@ -47,7 +50,7 @@ class ClassifiersClient {
   postClassifier = (
     classifierId: string
   ): Promise<AxiosResponse<ClassifierCreate>> => {
-    return robotcloudApi.post<ClassifierCreate>(
+    return this.robotcloudApi.post<ClassifierCreate>(
       `classifiers/${classifierId}`,
       {}
     );
@@ -56,7 +59,7 @@ class ClassifiersClient {
   deleteClassifier = (
     classifierId: string
   ): Promise<AxiosResponse<RobotCloudDelete>> => {
-    return robotcloudApi.delete<RobotCloudDelete>(
+    return this.robotcloudApi.delete<RobotCloudDelete>(
       `classifiers/${classifierId}`,
       {}
     );

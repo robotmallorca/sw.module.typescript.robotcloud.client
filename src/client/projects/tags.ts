@@ -1,7 +1,8 @@
 import type { AxiosResponse } from "axios";
 
 import { useLogger } from "utils/logger";
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   ProjectTag,
   ProjectTagDetails,
@@ -15,12 +16,14 @@ import { ProjectTagRequestParams } from "../../../types/request-params";
 const logger = useLogger("service-instances-client");
 
 export class TagsClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
   getTags = (
     prjId: string,
     params?: ProjectTagRequestParams
   ): Promise<AxiosResponse<ProjectTag[]>> => {
     logger.info(`Get project ${prjId} tags`);
-    return robotcloudApi.get<ProjectTag[]>(`projects/${prjId}/tags`, {
+    return this.robotcloudApi.get<ProjectTag[]>(`projects/${prjId}/tags`, {
       params,
     });
   };
@@ -30,14 +33,14 @@ export class TagsClient {
     tagId: string
   ): Promise<AxiosResponse<ProjectTagDetails>> => {
     logger.info(`Get project ${prjId} tag ${tagId}`);
-    return robotcloudApi.get<ProjectTagDetails>(`tags/${tagId}`);
+    return this.robotcloudApi.get<ProjectTagDetails>(`tags/${tagId}`);
   };
 
   postTag = (
     prjId: string,
   ): Promise<AxiosResponse<ProjectTag>> => {
     logger.info(`Create tag for project ${prjId}`);
-    return robotcloudApi.post<ProjectTag>(`projects/${prjId}/tags`);
+    return this.robotcloudApi.post<ProjectTag>(`projects/${prjId}/tags`);
   };
 
   putTag = (
@@ -45,7 +48,7 @@ export class TagsClient {
     tagId: string
   ): Promise<AxiosResponse<ProjectModifyTag>> => {
     logger.info(`Modify project ${prjId} tag ${tagId}`);
-    return robotcloudApi.put<ProjectModifyTag>(`tags/${tagId}`);
+    return this.robotcloudApi.put<ProjectModifyTag>(`tags/${tagId}`);
   };
 
   deleteTag = (
@@ -53,7 +56,7 @@ export class TagsClient {
     tagId: string
   ): Promise<AxiosResponse<RobotCloudDelete>> => {
     logger.info(`Delete project ${prjId} tag ${tagId}`);
-    return robotcloudApi.delete<RobotCloudDelete>(`tags/${tagId}`);
+    return this.robotcloudApi.delete<RobotCloudDelete>(`tags/${tagId}`);
   };
 
 }

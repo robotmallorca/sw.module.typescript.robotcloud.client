@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     HeatProduction1AlertEventValue,
     HeatProduction1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class HeatProductionConfigClient extends GenericInstanceConfigClient<HeatProductionConfigurationParams> {
-    constructor() {
-        super("HeatProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatProduction_1", robotcloudApi);
     }
 }
 
 export class HeatProductionDataClient extends GenericInstanceDataClient<HeatProduction1DataEventValue> {
-    constructor() {
-        super("HeatProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatProduction_1", robotcloudApi);
     }
 }
 
 export class HeatProductionAlertClient extends GenericInstanceAlertClient<HeatProduction1AlertEventValue> {
-    constructor() {
-        super("HeatProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatProduction_1", robotcloudApi);
     }
 }
 
 export class HeatProductionHistoricClient extends GenericInstanceHistoricClient<HeatProduction1DataEventValue> {
-    constructor() {
-        super("HeatProduction_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatProduction_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class HeatProductionClient implements ServiceTypeClient<HeatProduction1Da
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new HeatProductionConfigClient();
-        this._dataClient = new HeatProductionDataClient();
-        this._alertClient = new HeatProductionAlertClient();
-        this._historicClient = new HeatProductionHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new HeatProductionConfigClient(robotcloudApi);
+        this._dataClient = new HeatProductionDataClient(robotcloudApi);
+        this._alertClient = new HeatProductionAlertClient(robotcloudApi);
+        this._historicClient = new HeatProductionHistoricClient(robotcloudApi);
     }
 }
 

@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     HeatMeter1AlertEventValue,
     HeatMeter1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class HeatMeterConfigClient extends GenericInstanceConfigClient<HeatMeterConfigurationParams> {
-    constructor() {
-        super("HeatMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatMeter_1", robotcloudApi);
     }
 }
 
 export class HeatMeterDataClient extends GenericInstanceDataClient<HeatMeter1DataEventValue> {
-    constructor() {
-        super("HeatMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatMeter_1", robotcloudApi);
     }
 }
 
 export class HeatMeterAlertClient extends GenericInstanceAlertClient<HeatMeter1AlertEventValue> {
-    constructor() {
-        super("HeatMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatMeter_1", robotcloudApi);
     }
 }
 
 export class HeatMeterHistoricClient extends GenericInstanceHistoricClient<HeatMeter1DataEventValue> {
-    constructor() {
-        super("HeatMeter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("HeatMeter_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class HeatMeterClient implements ServiceTypeClient<HeatMeter1DataEventVal
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new HeatMeterConfigClient();
-        this._dataClient = new HeatMeterDataClient();
-        this._alertClient = new HeatMeterAlertClient();
-        this._historicClient = new HeatMeterHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new HeatMeterConfigClient(robotcloudApi);
+        this._dataClient = new HeatMeterDataClient(robotcloudApi);
+        this._alertClient = new HeatMeterAlertClient(robotcloudApi);
+        this._historicClient = new HeatMeterHistoricClient(robotcloudApi);
     }
 }
 

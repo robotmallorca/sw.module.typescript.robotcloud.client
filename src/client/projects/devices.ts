@@ -1,7 +1,8 @@
 import type { AxiosResponse } from "axios";
 
 import { useLogger } from "utils/logger";
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import { 
   RobotCloudDeviceDetails, 
   RobotCloudNamedItem,
@@ -13,47 +14,49 @@ import {
 
 const logger = useLogger("devices-client");
 
-class DevicesClient {
+export class DevicesClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
   getProjectDevices = (
     projectId: string
   ): Promise<AxiosResponse<RobotCloudNamedItem[]>> => {
-    return robotcloudApi.get<RobotCloudNamedItem[]>(`projects/${projectId}/devices`);
+    return this.robotcloudApi.get<RobotCloudNamedItem[]>(`projects/${projectId}/devices`);
   };
 
   getProjectDevicesLocation = (
     locationId: string
   ): Promise<AxiosResponse<RobotCloudNamedItem[]>> => {
-    return robotcloudApi.get<RobotCloudNamedItem[]>(`locations/${locationId}/devices`);
+    return this.robotcloudApi.get<RobotCloudNamedItem[]>(`locations/${locationId}/devices`);
   };
 
   postProjectDeviceLocation = (
     locationId: string
   ): Promise<AxiosResponse<RobotCloudRobotCloudDeviceCreate>> => {
-    return robotcloudApi.post<RobotCloudRobotCloudDeviceCreate>(`locations/${locationId}/devices`);
+    return this.robotcloudApi.post<RobotCloudRobotCloudDeviceCreate>(`locations/${locationId}/devices`);
   };
 
   getDeviceDetails = (
     deviceId: string
   ): Promise<AxiosResponse<RobotCloudDeviceDetails>> => {
-    return robotcloudApi.get<RobotCloudDeviceDetails>(`devices/${deviceId}`);
+    return this.robotcloudApi.get<RobotCloudDeviceDetails>(`devices/${deviceId}`);
   };
 
   putDeviceDetails = (
     deviceId: string
   ): Promise<AxiosResponse<RobotCloudRobotCloudDeviceModify>> => {
-    return robotcloudApi.put<RobotCloudRobotCloudDeviceModify>(`devices/${deviceId}`);
+    return this.robotcloudApi.put<RobotCloudRobotCloudDeviceModify>(`devices/${deviceId}`);
   };
 
   deleteDevice = (
     deviceId: string
   ): Promise<AxiosResponse<RobotCloudDelete>> => {
-    return robotcloudApi.delete<RobotCloudDelete>(`devices/${deviceId}`);
+    return this.robotcloudApi.delete<RobotCloudDelete>(`devices/${deviceId}`);
   };
 
   getDeviceConfiguration = (
     deviceId: string
   ): Promise<AxiosResponse<RobotCloudDeviceConfiguration>> => {
-    return robotcloudApi.get<RobotCloudDeviceConfiguration>(`devices/${deviceId}/compatibleconfigurationtypes`);
+    return this.robotcloudApi.get<RobotCloudDeviceConfiguration>(`devices/${deviceId}/compatibleconfigurationtypes`);
   };
 }
 

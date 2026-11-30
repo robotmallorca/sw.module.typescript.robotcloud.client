@@ -1,6 +1,7 @@
 import type { AxiosResponse } from "axios";
 
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   RobotCloudProject,
   RobotCloudPutProject,
@@ -19,12 +20,14 @@ import {
   SubsystemRequestParams,
 } from "../../../types/request-params";
 
-class ProjectsClient {
+export class ProjectsClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
 
   getOrganizationProjects = (
     organizationId: string
   ): Promise<AxiosResponse<RobotCloudProject[]>> => {
-    return robotcloudApi.get<RobotCloudProject[]>(
+    return this.robotcloudApi.get<RobotCloudProject[]>(
       `organizations/${organizationId}/projects`
     );
   };
@@ -32,7 +35,7 @@ class ProjectsClient {
   postOrganizationProjects = (
     organizationId: string
   ): Promise<AxiosResponse<RobotCloudCreateProject>> => {
-    return robotcloudApi.post<RobotCloudCreateProject>(
+    return this.robotcloudApi.post<RobotCloudCreateProject>(
       `organizations/${organizationId}/projects`
     );
   };
@@ -40,7 +43,7 @@ class ProjectsClient {
   getProjects = (
     params?: ProjectsRequestParams
   ): Promise<AxiosResponse<RobotCloudProject[]>> => {
-    return robotcloudApi.get<RobotCloudProject[]>("projects", {
+    return this.robotcloudApi.get<RobotCloudProject[]>("projects", {
       params,
     });
   };
@@ -49,7 +52,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudProjectDetails>> => {
-    return robotcloudApi.get<RobotCloudProjectDetails>(`projects/${prjId}`, {
+    return this.robotcloudApi.get<RobotCloudProjectDetails>(`projects/${prjId}`, {
       params,
     });
   };
@@ -58,7 +61,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudPutProject>> => {
-    return robotcloudApi.put<RobotCloudPutProject>(`projects/${prjId}`, {
+    return this.robotcloudApi.put<RobotCloudPutProject>(`projects/${prjId}`, {
       params,
     });
   };
@@ -67,7 +70,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudDelete>> => {
-    return robotcloudApi.delete<RobotCloudDelete>(`projects/${prjId}`, {
+    return this.robotcloudApi.delete<RobotCloudDelete>(`projects/${prjId}`, {
       params,
     });
   };
@@ -76,7 +79,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudProjectUsers>> => {
-    return robotcloudApi.get<RobotCloudProjectUsers>(`projects/${prjId}/users`, {
+    return this.robotcloudApi.get<RobotCloudProjectUsers>(`projects/${prjId}/users`, {
       params,
     });
   };
@@ -85,7 +88,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudProjectApplications[]>> => {
-    return robotcloudApi.get<RobotCloudProjectApplications[]>(`projects/${prjId}/applications`, {
+    return this.robotcloudApi.get<RobotCloudProjectApplications[]>(`projects/${prjId}/applications`, {
       params,
     });
   };
@@ -94,7 +97,7 @@ class ProjectsClient {
     prjId: string,
     appId: string
   ): Promise<AxiosResponse<RobotCloudProjectApplications>> => {
-    return robotcloudApi.get<RobotCloudProjectApplications>(`projects/${prjId}/applications/${appId}`,
+    return this.robotcloudApi.get<RobotCloudProjectApplications>(`projects/${prjId}/applications/${appId}`,
       {}
     );
   };
@@ -103,7 +106,7 @@ class ProjectsClient {
     prjId: string,
     appId: string
   ): Promise<AxiosResponse<RobotCloudApplicationEnable>> => {
-    return robotcloudApi.put<RobotCloudApplicationEnable>(`projects/${prjId}/applications/${appId}`,
+    return this.robotcloudApi.put<RobotCloudApplicationEnable>(`projects/${prjId}/applications/${appId}`,
       {}
     );
   };
@@ -112,7 +115,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudProjectInstances[]>> => {
-    return robotcloudApi.get<RobotCloudProjectInstances[]>(
+    return this.robotcloudApi.get<RobotCloudProjectInstances[]>(
       `projects/${prjId}/instances`,
       {
         params,
@@ -124,7 +127,7 @@ class ProjectsClient {
     prjId: string,
     params?: ProjectDetailsRequestParams
   ): Promise<AxiosResponse<RobotCloudServiceTypeDetails[]>> => {
-    return robotcloudApi.get<RobotCloudServiceTypeDetails[]>(
+    return this.robotcloudApi.get<RobotCloudServiceTypeDetails[]>(
       `projects/${prjId}/services`,
       {
         params,

@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import {
     EnergyCounter1AlertEventValue,
     EnergyCounter1DataEventValue,
@@ -8,26 +9,26 @@ import { GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstance
 
 
 export class EnergyCounterConfigClient extends GenericInstanceConfigClient<EnergyCounterConfigurationParams> {
-    constructor() {
-        super("EnergyCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyCounter_1", robotcloudApi);
     }
 }
 
 export class EnergyCounterDataClient extends GenericInstanceDataClient<EnergyCounter1DataEventValue> {
-    constructor() {
-        super("EnergyCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyCounter_1", robotcloudApi);
     }
 }
 
 export class EnergyCounterAlertClient extends GenericInstanceAlertClient<EnergyCounter1AlertEventValue> {
-    constructor() {
-        super("EnergyCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyCounter_1", robotcloudApi);
     }
 }
 
 export class EnergyCounterHistoricClient extends GenericInstanceHistoricClient<EnergyCounter1DataEventValue> {
-    constructor() {
-        super("EnergyCounter_1");
+    constructor(robotcloudApi?: AxiosInstance) {
+        super("EnergyCounter_1", robotcloudApi);
     }
 }
 
@@ -50,11 +51,11 @@ export class EnergyCounterClient implements ServiceTypeClient<EnergyCounter1Data
         return this._historicClient;
     }
 
-    constructor() {
-        this._configurationClient = new EnergyCounterConfigClient();
-        this._dataClient = new EnergyCounterDataClient();
-        this._alertClient = new EnergyCounterAlertClient();
-        this._historicClient = new EnergyCounterHistoricClient();
+    constructor(robotcloudApi?: AxiosInstance) {
+        this._configurationClient = new EnergyCounterConfigClient(robotcloudApi);
+        this._dataClient = new EnergyCounterDataClient(robotcloudApi);
+        this._alertClient = new EnergyCounterAlertClient(robotcloudApi);
+        this._historicClient = new EnergyCounterHistoricClient(robotcloudApi);
     }
 }
 

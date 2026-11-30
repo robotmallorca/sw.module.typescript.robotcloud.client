@@ -1,6 +1,7 @@
 import type { AxiosResponse } from "axios";
 
-import robotcloudApi from "robotCloudApi";
+import type { AxiosInstance } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import {
   RobotCloudNamedItem,
   RobotCloudServiceType,
@@ -17,13 +18,15 @@ import {
 } from "../../../types/ProjectLocation";
 import { LocationServiceInstancesRequestParams, ProjectLocationsRequestParams } from "../../../types/request-params";
 
-class LocationsClient {
+export class LocationsClient {
+  constructor(private readonly robotcloudApi: AxiosInstance = defaultRobotcloudApi) {}
+
 
   getAll = (
     prjId: string,
     params?: ProjectLocationsRequestParams
   ): Promise<AxiosResponse<RobotCloudNamedItem[]>> => {
-    return robotcloudApi.get<RobotCloudNamedItem[]>(
+    return this.robotcloudApi.get<RobotCloudNamedItem[]>(
       `projects/${prjId}/locations`,
       {
         params,
@@ -35,7 +38,7 @@ class LocationsClient {
     prjId: string,
     params?: ProjectLocationsRequestParams
   ): Promise<AxiosResponse<RobotCloudLocationCreate[]>> => {
-    return robotcloudApi.post<RobotCloudLocationCreate[]>(
+    return this.robotcloudApi.post<RobotCloudLocationCreate[]>(
       `projects/${prjId}/locations`,
       {
         params,
@@ -46,7 +49,7 @@ class LocationsClient {
   get = (
     locationId: string
   ): Promise<AxiosResponse<RobotCloudLocationDetails>> => {
-    return robotcloudApi.get<RobotCloudLocationDetails>(
+    return this.robotcloudApi.get<RobotCloudLocationDetails>(
       `locations/${locationId}`,
       {}
     );
@@ -55,7 +58,7 @@ class LocationsClient {
   put = (
     locationId: string
   ): Promise<AxiosResponse<RobotCloudLocationModify>> => {
-    return robotcloudApi.put<RobotCloudLocationModify>(
+    return this.robotcloudApi.put<RobotCloudLocationModify>(
       `locations/${locationId}`,
       {}
     );
@@ -64,7 +67,7 @@ class LocationsClient {
   delete = (
     locationId: string
   ): Promise<AxiosResponse<RobotCloudDelete>> => {
-    return robotcloudApi.delete<RobotCloudDelete>(
+    return this.robotcloudApi.delete<RobotCloudDelete>(
       `locations/${locationId}`,
       {}
     );
@@ -76,7 +79,7 @@ class LocationsClient {
     service_type: RobotCloudServiceType,
     params?: LocationServiceInstancesRequestParams
   ): Promise<AxiosResponse<RobotCloudServiceInstance[]>> => {
-    return robotcloudApi.get<RobotCloudServiceInstance[]>(
+    return this.robotcloudApi.get<RobotCloudServiceInstance[]>(
       `projects/${prjId}/locations/${locId}/services/${service_type}/instances`,
       {
         params,
@@ -90,7 +93,7 @@ class LocationsClient {
     service_type: RobotCloudServiceType,
     params?: LocationServiceInstancesRequestParams
   ): Promise<AxiosResponse<CreateServiceInstance[]>> => {
-    return robotcloudApi.post<CreateServiceInstance[]>(
+    return this.robotcloudApi.post<CreateServiceInstance[]>(
       `projects/${prjId}/locations/${locId}/services/${service_type}/instances`,
       {
         params,

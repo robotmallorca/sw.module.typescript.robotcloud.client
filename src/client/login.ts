@@ -1,5 +1,6 @@
 import { useLogger } from "@/utils/logger";
 import axios, { AxiosInstance, AxiosResponse } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 import { SessionTokenResponse } from "../../types/Token";
 
 export interface LoginClient {
@@ -11,7 +12,7 @@ export class LoginClientImpl implements LoginClient {
   private robotcloudApi: AxiosInstance;
   private logger = useLogger('LoginClientImpl')
 
-  constructor(robotcloudApi: AxiosInstance) {
+  constructor(robotcloudApi: AxiosInstance = defaultRobotcloudApi) {
     this.robotcloudApi = robotcloudApi;
   }
 

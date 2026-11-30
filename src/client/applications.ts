@@ -1,4 +1,5 @@
 import type { AxiosInstance, AxiosResponse } from "axios";
+import defaultRobotcloudApi from "robotCloudApi";
 
 import {
   RobotCloudDescribedItem,
@@ -13,7 +14,7 @@ export class ApplicationsClient {
   private robotcloudApi: AxiosInstance;
   private logger = useLogger('ApplicationsClient')
 
-  constructor(robotcloudApi: AxiosInstance) {
+  constructor(robotcloudApi: AxiosInstance = defaultRobotcloudApi) {
     this.robotcloudApi = robotcloudApi;
   }
   getApplications = (): Promise<AxiosResponse<RobotCloudDescribedItem[]>> => {

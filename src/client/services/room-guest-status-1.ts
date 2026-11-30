@@ -1,3 +1,4 @@
+import type { AxiosInstance } from "axios";
 import { RoomGuestStatus1Data } from "../../../types/services-data";
 import { RoomGuestStatusConfigurationParams } from "../../../types/services-configuration";
 import { GenericInstanceAlertClient, GenericInstanceConfigClient, GenericInstanceDataClient, GenericInstanceHistoricClient } from "./generics";
@@ -6,26 +7,26 @@ import { RoomGuestStatus1AlertEventValue, ServiceTypeClient } from "../../../typ
 
 
 export class RoomGuestStatusConfigClient extends GenericInstanceConfigClient<RoomGuestStatusConfigurationParams> {
-  constructor() {
-    super("RoomGuestStatus_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGuestStatus_1", robotcloudApi);
   }
 }
 
 export class RoomGuestStatusDataClient extends GenericInstanceDataClient<RoomGuestStatus1Data> {
-  constructor() {
-    super("RoomGuestStatus_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGuestStatus_1", robotcloudApi);
   }
 }
 
 export class RoomGuestStatusAlertClient extends GenericInstanceAlertClient<RoomGuestStatus1AlertEventValue> {
-  constructor() {
-    super("RoomGuestStatus_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGuestStatus_1", robotcloudApi);
   }
 }
 
 export class RoomGuestStatusHistoricClient extends GenericInstanceHistoricClient<RoomGuestStatus1Data> {
-  constructor() {
-    super("RoomGuestStatus_1");
+  constructor(robotcloudApi?: AxiosInstance) {
+    super("RoomGuestStatus_1", robotcloudApi);
   }
 }
 
@@ -48,11 +49,11 @@ export class RoomGuestStatusClient implements ServiceTypeClient<RoomGuestStatus1
     return this._historicClient;
   }
 
-  constructor() {
-    this._configurationClient = new RoomGuestStatusConfigClient();
-    this._dataClient = new RoomGuestStatusDataClient();
-    this._alertClient = new RoomGuestStatusAlertClient();
-    this._historicClient = new RoomGuestStatusHistoricClient();
+  constructor(robotcloudApi?: AxiosInstance) {
+    this._configurationClient = new RoomGuestStatusConfigClient(robotcloudApi);
+    this._dataClient = new RoomGuestStatusDataClient(robotcloudApi);
+    this._alertClient = new RoomGuestStatusAlertClient(robotcloudApi);
+    this._historicClient = new RoomGuestStatusHistoricClient(robotcloudApi);
   }
 }
 

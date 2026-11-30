@@ -29,10 +29,13 @@ export const decodeToken = (token: string): RobotCloudJWTPayload | RobotCloudRen
   return payload as RobotCloudJWTPayload;
 };
 
-export const needRenew = (payload: RobotCloudJWTPayload): boolean => {
+export const needRenew = (
+  payload: RobotCloudJWTPayload,
+  minutesBeforeExpiration: number = clientConfig.tokenMinutesBeforeExpirationRenew
+): boolean => {
   const expirationDate = new Date(payload.exp * 1000);
   expirationDate.setMinutes(
-    expirationDate.getMinutes() - clientConfig.tokenMinutesBeforeExpirationRenew
+    expirationDate.getMinutes() - minutesBeforeExpiration
   );
   const currentDate = new Date();
   return currentDate >= expirationDate;

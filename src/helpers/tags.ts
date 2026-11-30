@@ -1,5 +1,5 @@
 import { useLogger } from "utils/logger";;
-import { TagsClient } from '../client/projects/tags';
+import { TagsClient, tagsClient as defaultTagsClient } from '../client/projects/tags';
 import {
   ProjectTagTreeNode,
   ProjectTagsTree,
@@ -11,7 +11,7 @@ const logger = useLogger("tags-helper");
 export class TagsHelper {
   private tagsClient: TagsClient;
 
-  constructor(tagsClient: TagsClient) {
+  constructor(tagsClient: TagsClient = defaultTagsClient) {
     this.tagsClient = tagsClient;
   }
 
