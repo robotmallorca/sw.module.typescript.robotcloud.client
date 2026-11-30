@@ -1,6 +1,6 @@
 {
   "name": "@robotbas/robotcloud-client",
-  "version": "0.3.15",
+  "version": "0.4.0",
   "description": "RobotCloud API client",
   "author": {
     "name": "Bernat Galmés Rubert",
@@ -16,7 +16,8 @@
   "scripts": {
     "build": "tsup",
     "test": "jest",
-    "publish-patch": "pnpm version patch && tsup && pnpm login && npm publish"
+    "publish-patch": "pnpm version patch && tsup && pnpm login && npm publish",
+    "publish-minor": "pnpm version minor && tsup && pnpm login && npm publish"
   },
   "repository": {
     "type": "git",
