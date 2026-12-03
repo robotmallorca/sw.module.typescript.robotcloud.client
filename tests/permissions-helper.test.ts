@@ -66,4 +66,17 @@ describe('Has app access level', () => {
 
     expect(result).toBeFalsy()
   })
+  it('RESTRICTED has RESTRICTED and BLOCKED access but not STANDARD', () => {
+    const project: RobotCloudProjectDetails = { app_access_level: 'RESTRICTED'} as RobotCloudProjectDetails
+
+    expect(robotCloudPermissionsHelper.hasAppAccessLevel(project, 'RESTRICTED')).toBeTruthy()
+    expect(robotCloudPermissionsHelper.hasAppAccessLevel(project, 'BLOCKED')).toBeTruthy()
+    expect(robotCloudPermissionsHelper.hasAppAccessLevel(project, 'STANDARD')).toBeFalsy()
+  })
+  it('STANDARD has RESTRICTED access', () => {
+    const project: RobotCloudProjectDetails = { app_access_level: 'STANDARD'} as RobotCloudProjectDetails
+    const result = robotCloudPermissionsHelper.hasAppAccessLevel(project, 'RESTRICTED')
+
+    expect(result).toBeTruthy()
+  })
 })

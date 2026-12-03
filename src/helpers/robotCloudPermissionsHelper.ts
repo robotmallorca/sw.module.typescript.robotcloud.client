@@ -53,6 +53,9 @@ class RobotCloudPermissionsHelperImpl implements RobotCloudPermissionsHelper {
             case 'STANDARD':
                 return project.app_access_level == 'STANDARD' || project.app_access_level == 'ADVANCED' || 
                         project.app_access_level == 'ADMIN'
+            case 'RESTRICTED':
+                return project.app_access_level == 'RESTRICTED' || project.app_access_level == 'STANDARD' || 
+                        project.app_access_level == 'ADVANCED' || project.app_access_level == 'ADMIN'
             case 'BLOCKED':
                 return true   
             default:
